@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurora Rescue — Alpine Night Flight</title>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; background: #050a1c; overflow: hidden; }
+  #sky { display: block; width: 100vw; height: 100vh; touch-action: none; cursor: crosshair; }
+  #touch { position: fixed; inset: auto 0 0 0; display: none; justify-content: space-between;
+           padding: 10px 14px 86px; pointer-events: none; font-family: system-ui, sans-serif; }
+  #touch .cluster { display: flex; gap: 8px; pointer-events: auto; }
+  #touch button { width: 56px; height: 56px; border-radius: 50%; border: 1px solid #7fd8ff88;
+    background: #0a1c38aa; color: #cfefff; font-size: 20px; }
+  @media (pointer: coarse) { #touch { display: flex; } }
+</style>
+</head>
+<body>
+<canvas id="sky" width="1280" height="720"></canvas>
+<div id="touch">
+  <div class="cluster">
+    <button data-k="KeyA" aria-label="yaw left">&#8634;</button>
+    <button data-k="ArrowUp" aria-label="pitch forward">&#9650;</button>
+    <button data-k="ArrowDown" aria-label="pitch back">&#9660;</button>
+    <button data-k="KeyD" aria-label="yaw right">&#8635;</button>
+  </div>
+  <div class="cluster">
+    <button data-k="KeyS" aria-label="collective down">&#8722;</button>
+    <button data-k="KeyW" aria-label="collective up">&#43;</button>
+  </div>
+</div>
+<script src="src/world.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/input.js"></script>
+<script src="src/render.js"></script>
+<script src="src/hud.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
